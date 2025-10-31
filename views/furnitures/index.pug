@@ -1,0 +1,30 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.mb-3
+    h2 Meubles
+    a.btn.btn-primary(href='/furnitures/new') Nouveau
+  table.table
+    thead
+      tr
+        th Titre
+        th Catégorie
+        th Matériaux
+        th Mots-clés
+        th Actions
+    tbody
+      each it in items
+        tr
+          td= it.title
+          td= it.category
+          td
+            each m in it.materials
+              a(href='/materials/'+m._id)= m.name
+              |  
+          td
+            each k in it.keywords
+              a.badge.bg-secondary.text-decoration-none(href='/materials/keyword/'+k)= k
+              |  
+          td
+            a.btn.btn-sm.btn-outline-primary(href='/furnitures/'+it._id) Voir
+            form(method='post' action='/furnitures/'+it._id+'?_method=DELETE' style='display:inline')
+              button.btn.btn-sm.btn-danger(type='submit') Supprimer

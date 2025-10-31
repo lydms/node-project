@@ -1,0 +1,10 @@
+extends ../layout
+block content
+  h2= mat.name
+  p Type: #{mat.type}
+  p Entreprise: #{mat.company && mat.company.name}
+  p Description: #{mat.description}
+  h3 Meubles utilisant cette matière
+  ul
+    each f in furnitures
+      li: a(href='/furnitures/'+f._id)= f.title

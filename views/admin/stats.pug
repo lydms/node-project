@@ -1,0 +1,22 @@
+extends ../layout
+block content
+  h2 Dashboard statistiques
+  .row
+    .col-md-6
+      canvas#materialsChart(width='400' height='300')
+    .col-md-6
+      canvas#categoriesChart(width='400' height='300')
+  script.
+    async function buildCharts(){
+      const mats = await fetch('/api/stats/materials').then(r=>r.json());
+      const cats = await fetch('/api/stats/categories').then(r=>r.json());
+      const mLabels = mats.map(i=>i._id);
+      const mData = mats.map(i=>i.count);
+      const cLabels = cats.map(i=>i._id);
+      const cData = cats.map(i=>i.count);
+      const ctx1 = document.getElementById('materialsChart').getContext('2d');
+      new Chart(ctx1, { type: 'bar', data: { labels: mLabels, datasets: [{ label: 'Nombre de meubles', data: mData }] } });
+      const ctx2 = document.getElementById('categoriesChart').getContext('2d');
+      new Chart(ctx2, { type: 'pie', data: { labels: cLabels, datasets: [{ label: 'Par catégorie', data: cData }] } });
+    }
+    buildCharts();

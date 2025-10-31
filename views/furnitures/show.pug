@@ -1,0 +1,13 @@
+extends ../layout
+block content
+  h2= item.title
+  p Catégorie: #{item.category}
+  p Matériaux:
+    each m in item.materials
+      a(href='/materials/'+m._id)= m.name
+      |  
+  p Mots-clés:
+    each k in item.keywords
+      a.badge.bg-secondary.text-decoration-none(href='/materials/keyword/'+k)= k
+      |  
+  p= item.description

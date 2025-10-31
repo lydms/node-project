@@ -1,0 +1,15 @@
+extends ../layout
+block content
+  h2 Matériaux
+  table.table
+    thead
+      tr
+        th Nom
+        th Type
+        th Entreprise
+    tbody
+      each m in materials
+        tr
+          td: a(href='/materials/'+m._id)= m.name
+          td= m.type
+          td= m.company && m.company.name

@@ -1,0 +1,6 @@
+extends ../layout
+block content
+  h2 Meubles avec le mot-clé "#{keyword}"
+  ul
+    each f in furnitures
+      li: a(href='/furnitures/'+f._id)= f.title

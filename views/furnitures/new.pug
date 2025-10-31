@@ -1,0 +1,24 @@
+extends ../layout
+block content
+  h2 Nouveau meuble
+  form(method='post' action='/furnitures/create')
+    .mb-3
+      label.form-label Titre
+      input.form-control(type='text' name='title' required)
+    .mb-3
+      label.form-label Catégorie
+      select.form-select(name='category')
+        option(value='Armoire') Armoire
+        option(value='Etagere') Etagere
+    .mb-3
+      label.form-label Matériaux (Ctrl+click pour plusieurs)
+      select.form-select(name='materials' multiple)
+        each mat in materials
+          option(value=mat._id)= mat.name + ' ('+mat.type+')'
+    .mb-3
+      label.form-label Mots-clés (séparés par des virgules)
+      input.form-control(type='text' name='keywords')
+    .mb-3
+      label.form-label Description
+      textarea.form-control(name='description')
+    button.btn.btn-success(type='submit') Créer

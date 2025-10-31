@@ -1,0 +1,14 @@
+extends layout
+block content
+  .col-md-4
+    h2 Connexion
+    if error
+      .alert.alert-danger= error
+    form(method='post' action='/login')
+      .mb-3
+        label.form-label Username
+        input.form-control(type='text' name='username' required)
+      .mb-3
+        label.form-label Mot de passe
+        input.form-control(type='password' name='password' required)
+      button.btn.btn-primary(type='submit') Se connecter
